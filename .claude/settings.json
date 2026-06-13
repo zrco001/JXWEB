@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 15 -UseBasicParsing; \"Status: $\\($r.StatusCode\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/posts\" -TimeoutSec 10 -UseBasicParsing; \"Posts API: $\\($r.StatusCode\\), Content-Length: $\\($r.Content.Length\\) chars\" } catch { \"Error: $_\" })",
+      "PowerShell($body = '{\"email\":\"admin@jxweb.com\",\"password\":\"admin123\"}'; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/auth/login\" -Method POST -Body $body -ContentType \"application/json\" -TimeoutSec 10 -UseBasicParsing; \"Login API: $\\($r.StatusCode\\) - $\\($r.Content\\)\" } catch { \"Error: $\\($_.Exception.Response.StatusCode\\)\" })",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq \"\" } | ForEach-Object { \"Killing PID $\\($_.Id\\)\"; Stop-Process -Id $_.Id -Force })",
+      "PowerShell(Start-Sleep -Seconds 12; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 10 -UseBasicParsing; \"Homepage: $\\($r.StatusCode\\)\" } catch { \"Not ready: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/links\" -TimeoutSec 10 -UseBasicParsing; \"Links API: $\\($r.StatusCode\\) — $\\($r.Content\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 10 -UseBasicParsing; if \\($r.Content -match \"soeasy\"\\) { \"✅ Homepage contains external link\" } else { \"⚠ External link not found in HTML\" } } catch { \"Error\" })",
+      "Edit(*)",
+      "Write(*)",
+      "Bash(*)",
+      "PowerShell(*)"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  category    String   @default("一般")
+  published   Boolean  @default(false)
+  viewCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Contact {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Single-row site-wide configuration (always id = 1)
+model SiteSetting {
+  id            Int     @id @default(autoincrement())
+  siteName      String  @default("JX電腦")
+  siteSlogan    String  @default("專業維修組裝")
+  logoText      String  @default("JX")
+  logoImageUrl  String?
+  // Hero section
+  heroVisible   Boolean @default(true)
+  heroTitle     String  @default("專業電腦維修\n讓每台電腦都健康")
+  heroSubtitle  String  @default("提供電腦維修、組裝、升級、重灌等全方位服務。免費診斷，透明報價，快速完修。")
+  heroBadge     String  @default("高雄在地，十年專業服務")
+  // Contact info (used in Footer, Contact page, About page)
+  taxId         String  @default("")
+  phone         String  @default("(07) 123-4567")
+  address       String  @default("高雄市三民區建工路 123 號")
+  email         String  @default("service@jxweb.com")
+  businessHours String  @default("週一至週六 10:00 - 19:00")
+  // Footer description
+  footerDesc    String  @default("專業電腦維修與組裝服務，十年以上維修經驗，提供最優質的售後服務與技術支援。")
+  // SEO
+  metaDesc      String  @default("專業電腦維修、組裝、升級服務。提供最新電腦菜單推薦與電腦知識部落格，超過十年維修經驗。")
+  updatedAt     DateTime @updatedAt
+}
+
+// Max 5 rows enforced at the API layer
+model CarouselImage {
+  id        Int      @id @default(autoincrement())
+  imageUrl  String
+  altText   String?
+  linkUrl   String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Service {
+  id        Int      @id @default(autoincrement())
+  title     String
+  desc      String
+  iconName  String   @default("computer")
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model ExternalLink {
+  id          Int      @id @default(autoincrement())
+  label       String
+  url         String
+  description String?
+  // position: header | homepage | footer
+  position    String   @default("header")
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  openNewTab  Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}

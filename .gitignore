@@ -1,0 +1,17 @@
+.next/
+node_modules/
+*.db
+*.db-journal
+.env
+.env.local
+.env.production
+/coverage
+/.pnp
+.pnp.js
+.DS_Store
+*.pem
+.vercel
+public/uploads/
+tsconfig.tsbuildinfo
+dev-output.txt
+.claude/settings.local.json
